@@ -76,7 +76,7 @@ python3 -m http.server 8000
 
 ### Deploying
 
-GitHub Pages serves the `main` branch from the repository root, on the custom
-domain in `CNAME`. Push to `main` and the site updates within a minute or two.
+Hosted on Vercel (project `tez`). Push to `main` and Vercel deploys it.
+Files listed in `.vercelignore` never upload.
 
 <div align="center"><sub>TEZ · Tunisia</sub></div>

@@ -9,3 +9,5 @@ assets/tez-logo-hd-cut.png
 assets/tez-logo-hd-v2.png
 assets/tez-logo-hd-v2-cut.png
 .impeccable/
+.vercel
+.env*

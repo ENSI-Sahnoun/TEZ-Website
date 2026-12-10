@@ -1,0 +1,13 @@
+# upload only the site
+assets/raw/
+assets/icons/
+assets/bg-ship.*
+assets/mascot.*
+assets/slash-bg.png
+assets/tez-logo-hd.png
+assets/tez-logo-hd-cut.png
+assets/tez-logo-hd-v2.png
+assets/tez-logo-hd-v2-cut.png
+.impeccable/
+.env.local
+README.md
