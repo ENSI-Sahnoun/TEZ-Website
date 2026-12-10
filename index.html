@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEZ · CTF team</title>
+<meta name="claude:search" content="A mini portfolio for TEZ, a five-player CTF team from Tunisia, built like a Persona 5 pause menu. Visitors browse a results ladder of CTF placings, a party screen for the five players, contact links, and a drop-down console that works on every screen. Black and one flat green, ransom-note lettering, the team logo over a giant cropped TEZ, and stripe wipes that flash the next screen's name.">
+<meta name="description" content="TEZ, a five-player CTF team from Tunisia. First at UniversityAlone, ZeroTrace 2.0 and Rage Against the Flag.">
+<meta name="theme-color" content="#070907">
+<link rel="icon" href="assets/tez-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home" class="first">
+<!-- TEZ{v13w_s0urc3_f1rst} -->
+
+<div id="bg" aria-hidden="true">
+  <div class="bg-layer" id="bg-stripes"></div>
+  <div class="bg-layer" id="bg-halftone"></div>
+  <div class="bg-layer" id="bg-vignette"></div>
+</div>
+<div id="slash-echo" aria-hidden="true"></div>
+<div id="slash" aria-hidden="true"><div id="slash-art"></div></div>
+
+<div id="wipe" aria-hidden="true">
+  <div class="pane p3"></div><div class="pane p2"></div><div class="pane p1"></div>
+  <span class="wipe-word ransom" id="wipe-word"></span>
+</div>
+
+<div id="shell">
+  <div id="hud-top">
+    <div class="hud-tag">CTF team // TEZ</div>
+    <button type="button" class="hud-tag alt" id="console-btn" aria-controls="console" aria-expanded="false" title="Console (backtick key)"><span class="glyph" aria-hidden="true">&gt;_</span>Console</button>
+  </div>
+
+  <main id="stage">
+
+    <!-- HOME -->
+    <section class="screen active enter" id="screen-home" aria-label="Main menu">
+      <div class="home-menu">
+        <div id="prompt"><span class="ps">root@tez:~#</span><i class="caret"></i></div>
+        <nav id="menu" aria-label="Sections">
+          <span id="menu-sel" aria-hidden="true"><i class="echo"></i><i class="slab"></i></span>
+          <a href="#trophies" class="menu-item sel" data-target="trophies"><span class="ransom" data-ransom="TROPHIES">Trophies</span><span class="cursor-mark"></span></a>
+          <a href="#crew" class="menu-item" data-target="crew"><span class="ransom" data-ransom="CREW">Crew</span><span class="cursor-mark"></span></a>
+          <a href="#contact" class="menu-item" data-target="contact"><span class="ransom" data-ransom="CONTACT">Contact</span><span class="cursor-mark"></span></a>
+          <a href="#shell" class="menu-item" data-target="shell"><span class="ransom" data-ransom="SHELL">Shell</span><span class="cursor-mark"></span></a>
+        </nav>
+        <p id="tagline">Five players from Tunisia. First at <strong>UniversityAlone</strong>,
+          <strong>ZeroTrace&nbsp;2.0</strong> and <strong>Rage Against the Flag</strong>.</p>
+      </div>
+      <div class="home-hero">
+        <h1 id="big-name"><span class="ransom" data-ransom="TEZ">TEZ</span></h1>
+        <figure id="sticker">
+          <img src="assets/tez-logo-hd-v2-cut.webp" alt="TEZ team logo" data-fallback="assets/tez-logo.png">
+        </figure>
+      </div>
+    </section>
+
+    <!-- TROPHIES -->
+    <section class="screen sub" id="screen-trophies" aria-label="Trophies">
+      <header class="screen-top">
+        <h2 class="screen-head"><span class="ransom" data-ransom="TROPHIES">Trophies</span></h2>
+        <button class="back-hint" data-back type="button"><span>Esc</span>Back</button>
+      </header>
+      <ol id="ladder"></ol>
+    </section>
+
+    <!-- CREW -->
+    <section class="screen sub" id="screen-crew" aria-label="Crew">
+      <header class="screen-top">
+        <h2 class="screen-head"><span class="ransom" data-ransom="CREW">Crew</span></h2>
+        <button class="back-hint" data-back type="button"><span>Esc</span>Back</button>
+      </header>
+      <div class="party">
+        <div class="party-side">
+          <ol id="crew-list" role="listbox" aria-label="Players"></ol>
+          <div class="lane-strip" id="lane-strip" aria-label="Lanes"></div>
+        </div>
+        <article class="party-stage" id="party-stage" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="screen sub" id="screen-contact" aria-label="Contact">
+      <header class="screen-top">
+        <h2 class="screen-head"><span class="ransom" data-ransom="CONTACT">Contact</span></h2>
+        <button class="back-hint" data-back type="button"><span>Esc</span>Back</button>
+      </header>
+      <div class="contact-wrap">
+        <ul class="channels" id="channels"></ul>
+        <p class="contact-lead">CTF invitations, scrims, workshops and sponsorship go to
+          <strong>sahsouha</strong>, the team lead.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="hud-bottom">
+    <span class="hint-keys"><span class="key">↑↓</span>Select</span>
+    <span class="hint-keys"><span class="key">Enter</span>Open</span>
+    <span class="hint-keys"><span class="key">Esc</span>Back</span>
+    <button id="mute-btn" type="button" aria-pressed="false">Sound on</button>
+    <span id="clock"></span>
+  </div>
+</div>
+
+<!-- drop-down console, on every screen -->
+<div id="console" role="dialog" aria-modal="false" aria-label="Console" hidden>
+  <div class="term-body" id="term-body" aria-live="polite"></div>
+  <form class="term-line" id="term-form" autocomplete="off">
+    <label for="term-in" class="ps">visitor@tez:~$</label>
+    <input id="term-in" spellcheck="false" autocapitalize="off" aria-label="Console command">
+    <button type="button" class="term-x" id="console-close">Close <span class="key">Esc</span></button>
+  </form>
+</div>
+
+<div id="calling-card" hidden>
+  <div class="card-inner" role="dialog" aria-modal="true" aria-label="Calling card">
+    <div class="cc-head"><span class="ransom" data-ransom="CALLING CARD">Calling card</span></div>
+    <p>To the author who thought <strong>base64 twice</strong> was encryption: we read your source.</p>
+    <p class="cc-flag">TEZ{up_up_d0wn_d0wn_r00t}</p>
+    <p class="cc-sign">TEZ</p>
+    <button type="button" class="cta" id="cc-close"><span>Close</span></button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
