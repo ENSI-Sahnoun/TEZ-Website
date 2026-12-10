@@ -4,7 +4,7 @@
 
 # TEZ
 
-**A five-player CTF team from Tunisia.**
+**A CTF team from Tunisia.**
 
 First at UniversityAlone, ZeroTrace 2.0 and Rage Against the Flag.
 
@@ -21,8 +21,9 @@ First at UniversityAlone, ZeroTrace 2.0 and Rage Against the Flag.
 | **sahsouha** | Team lead · OSINT, forensics |
 | **G4M30Ver** | Cryptography |
 | **H0K0M4** | Reverse engineering |
-| **Bl1nta** | Forensics, web exploitation |
 | **perfectjo** | Forensics, Wireshark |
+
+Extras: **Bl1nta** (forensics, web exploitation), **rdy2hck**, **r3d33m3r**.
 
 ## Results
 

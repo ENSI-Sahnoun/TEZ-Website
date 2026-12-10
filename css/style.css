@@ -227,6 +227,12 @@ body[data-peek] #sticker{rotate:-3deg;}
 /* ---------- CREW: party screen ---------- */
 .party{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;max-width:1280px;}
 #crew-list{list-style:none;display:grid;gap:10px;}
+.crew-sep{margin:14px 0 2px;font-size:17px;font-weight:700;color:var(--dim);display:flex;align-items:center;gap:10px;}
+.crew-sep::after{content:"";flex:1;height:2px;background:var(--deep);}
+#crew-list .extra .member{padding-block:6px;}
+#crew-list .extra .member .mini{width:42px;height:42px;font-size:21px;}
+#crew-list .extra .member{grid-template-columns:42px minmax(0,1fr);}
+#crew-list .extra .member b{font-size:clamp(18px,1.7vw,22px);}
 .member{
   position:relative;isolation:isolate;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:14px;
   padding:9px 22px 9px 10px;border:0;background:none;text-align:left;cursor:pointer;margin-left:calc(var(--n) * 14px);
@@ -261,13 +267,15 @@ body[data-peek] #sticker{rotate:-3deg;}
 .portrait .big-mono{font:400 clamp(160px,20vw,300px)/1 var(--f-display);color:var(--green);text-shadow:12px 12px 0 var(--black);translate:-6% 4%;}
 .portrait:has(img) .big-mono{display:none;}
 .portrait img{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;}
-.stage-info{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:30px 36px 30px 10px;}
-.stage-info .handle .ransom{font-size:clamp(36px,4.6vw,70px);}
+.stage-info{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:30px 44px 30px 10px;container-type:inline-size;}
+/* the handle always fits the panel: size from its width and the handle length */
+.stage-info .handle .ransom{font-size:min(70px,calc(100cqi / var(--len,8) / 1.02));}
 .stage-info .handle .ch{text-shadow:4px 4px 0 var(--deep);}
 .stage-info .role{font-size:21px;font-weight:600;color:var(--dim);}
 .stage-lanes{list-style:none;display:grid;gap:10px;margin-top:6px;}
 .stage-lanes li{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:12px;font-size:20px;font-weight:700;}
 .stage-lanes img{width:76px;height:76px;object-fit:contain;}
+.lead-tag.extra{background:var(--pale);}
 .lead-tag{align-self:flex-start;background:var(--green);color:var(--black);font:700 13px/1 var(--f-mono);padding:6px 9px;rotate:-3deg;}
 .party-stage.swap .portrait{animation:cutL .45s var(--ease-out) both;}
 .party-stage.swap .stage-info > *{animation:cutR .45s var(--ease-out) both;}

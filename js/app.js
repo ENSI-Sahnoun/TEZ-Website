@@ -16,8 +16,11 @@ const CREW = [
   { handle: "sahsouha",  role: "Team lead", lanes: ["osint", "forensics"], cap: true },
   { handle: "G4M30Ver",  role: "Cryptography", lanes: ["crypto"] },
   { handle: "H0K0M4",    role: "Reverse engineering", lanes: ["rev"] },
-  { handle: "Bl1nta",    role: "Forensics and web exploitation", lanes: ["forensics", "web"] },
   { handle: "perfectjo", role: "Forensics and Wireshark", lanes: ["forensics", "network"] },
+  /* extras: listed under the core crew */
+  { handle: "Bl1nta",    role: "Forensics and web exploitation", lanes: ["forensics", "web"], extra: true },
+  { handle: "rdy2hck",   role: "Extra member", lanes: [], extra: true },
+  { handle: "r3d33m3r",  role: "Extra member", lanes: [], extra: true },
 ];
 
 const TROPHIES = [
@@ -117,8 +120,8 @@ $("#ladder").innerHTML = TROPHIES.map((t, n) => `
 const photo = h => `assets/crew/${encodeURIComponent(h)}.jpg`;
 const hideBroken = img => { img.addEventListener("error", () => img.remove(), { once: true }); };
 let crewIdx = 0;
-$("#crew-list").innerHTML = CREW.map((m, n) => `
-  <li class="reveal" style="--k:${n}">
+$("#crew-list").innerHTML = CREW.map((m, n) => `${m.extra && !CREW[n - 1]?.extra ? `<li class="crew-sep reveal" style="--k:${n}" role="presentation">Extras</li>` : ""}
+  <li class="reveal${m.extra ? " extra" : ""}" style="--k:${n}">
     <button type="button" class="member" role="option" aria-selected="${n === 0}" data-i="${n}" data-lanes="${m.lanes.join(" ")}" style="--n:${[0, 1, 2, 1, 0][n % 5]}">
       <span class="mini">${esc(m.handle[0].toUpperCase())}</span>
       <span><b>${esc(m.handle)}</b><small>${esc(m.role)}</small></span>
@@ -139,8 +142,8 @@ function stageMember(i, animate = true) {
     <div class="portrait"><span class="big-mono" aria-hidden="true">${esc(m.handle[0].toUpperCase())}</span>
       <img src="${photo(m.handle)}" alt="${esc(m.handle)}"></div>
     <div class="stage-info">
-      ${m.cap ? `<span class="lead-tag">team lead</span>` : `<span class="lead-tag" style="visibility:hidden">.</span>`}
-      <div class="handle"><span class="ransom" data-calm></span></div>
+      ${m.cap ? `<span class="lead-tag">team lead</span>` : m.extra ? `<span class="lead-tag extra">extra</span>` : `<span class="lead-tag" style="visibility:hidden">.</span>`}
+      <div class="handle" style="--len:${m.handle.length}"><span class="ransom" data-calm></span></div>
       <div class="role">${esc(m.role)}</div>
       <ul class="stage-lanes">${m.lanes.map(l => `<li><img src="${esc(LANES[l].icon)}" alt="">${esc(LANES[l].name)}</li>`).join("")}</ul>
     </div>`;
