@@ -138,7 +138,6 @@ function stageMember(i, animate = true) {
   $$(".member").forEach((b, j) => b.setAttribute("aria-selected", j === crewIdx));
   const st = $("#party-stage");
   st.innerHTML = `
-    <span class="ghost" aria-hidden="true">${esc(m.handle)}</span>
     <div class="portrait"><span class="big-mono" aria-hidden="true">${esc(m.handle[0].toUpperCase())}</span>
       <img src="${photo(m.handle)}" alt="${esc(m.handle)}"></div>
     <div class="stage-info">
@@ -148,6 +147,9 @@ function stageMember(i, animate = true) {
       <ul class="stage-lanes">${m.lanes.map(l => `<li><img src="${esc(LANES[l].icon)}" alt="">${esc(LANES[l].name)}</li>`).join("")}</ul>
     </div>`;
   ransomize(st.querySelector(".handle .ransom"), m.handle);
+  const gh = $("#party-ghost");
+  gh.textContent = m.handle; gh.style.setProperty("--len", m.handle.length);
+  if (animate && !reduced()) { gh.classList.remove("swap"); void gh.offsetWidth; gh.classList.add("swap"); }
   st.querySelectorAll("img").forEach(hideBroken);
   if (animate && !reduced()) { st.classList.remove("swap"); void st.offsetWidth; st.classList.add("swap"); }
 }
