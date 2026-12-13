@@ -2,6 +2,8 @@
 /* =====================================================================
    DATA: crew, lanes, trophies, channels
    Crew photos: drop assets/crew/<handle>.jpg (portrait or square).
+   Favourite songs: a ~30 s clip at assets/songs/<handle>.mp3, plus song: { title, artist }.
+   Socials: links: [{ kind, label, href }]; kind picks the chip (Site, GitHub, LinkedIn, Facebook, X, Discord…).
    ===================================================================== */
 const LANES = {
   osint:     { name: "OSINT",               icon: "assets/ink/osint.png" },
@@ -13,10 +15,18 @@ const LANES = {
 };
 
 const CREW = [
-  { handle: "sahsouha",  role: "Team lead", lanes: ["osint", "forensics"], cap: true },
+  { handle: "sahsouha",  role: "Team lead", lanes: ["osint", "forensics"], cap: true,
+    song: { title: "Let It Happen", artist: "Tame Impala" },
+    links: [
+      { kind: "Site", label: "sahnoun.dev", href: "https://sahnoun.dev" },
+      { kind: "GitHub", label: "ENSI-Sahnoun", href: "https://github.com/ENSI-Sahnoun" },
+      { kind: "LinkedIn", label: "@sahnounyoussef", href: "https://www.linkedin.com/in/sahnounyoussef/" },
+      { kind: "Facebook", label: "ENGYoussefSahnoun", href: "https://www.facebook.com/ENGYoussefSahnoun" },
+    ] },
   { handle: "G4M30Ver",  role: "Cryptography", lanes: ["crypto"] },
   { handle: "H0K0M4",    role: "Reverse engineering", lanes: ["rev"] },
-  { handle: "perfectjo", role: "Forensics and Wireshark", lanes: ["forensics", "network"] },
+  { handle: "perfectjo", role: "Forensics and Wireshark", lanes: ["forensics", "network"],
+    song: { title: "Billie Jean", artist: "Michael Jackson" } },
   /* extras: listed under the core crew */
   { handle: "Bl1nta",    role: "Forensics and web exploitation", lanes: ["forensics", "web"], extra: true },
   { handle: "rdy2hck",   role: "Extra member", lanes: [], extra: true },
@@ -145,7 +155,15 @@ function stageMember(i, animate = true) {
       <div class="handle" style="--len:${m.handle.length}"><span class="ransom" data-calm></span></div>
       <div class="role">${esc(m.role)}</div>
       <ul class="stage-lanes">${m.lanes.map(l => `<li><img src="${esc(LANES[l].icon)}" alt="">${esc(LANES[l].name)}</li>`).join("")}</ul>
+      ${m.song ? `<div class="track${tune.who === m.handle && !tune.el.paused ? " on" : ""}" data-who="${esc(m.handle)}">
+        <button type="button" class="play" aria-pressed="${tune.who === m.handle && !tune.el.paused}" aria-label="Play ${esc(m.song.title)} by ${esc(m.song.artist)}"><span class="ico" aria-hidden="true"></span></button>
+        <span class="track-meta"><span class="track-k">On repeat</span><b>${esc(m.song.title)}</b><small>${esc(m.song.artist)}</small></span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="track-bar" aria-hidden="true"><span class="fill"></span></span>
+      </div>` : ""}
+      ${m.links?.length ? `<ul class="links">${m.links.map(l => `<li><a href="${esc(l.href)}" target="_blank" rel="noopener"><span class="k">${esc(l.kind)}</span>${esc(l.label)}</a></li>`).join("")}</ul>` : ""}
     </div>`;
+  st.classList.toggle("rich", !!(m.song || m.links?.length));
   ransomize(st.querySelector(".handle .ransom"), m.handle);
   const gh = $("#party-ghost");
   gh.textContent = m.handle; gh.style.setProperty("--len", m.handle.length);
@@ -153,6 +171,53 @@ function stageMember(i, animate = true) {
   st.querySelectorAll("img").forEach(hideBroken);
   if (animate && !reduced()) { st.classList.remove("swap"); void st.offsetWidth; st.classList.add("swap"); }
 }
+/* favourite songs: one player for the whole crew; it keeps playing while you browse */
+const tune = { el: new Audio(), who: null, an: null, bins: null, raf: 0 };
+tune.el.preload = "none";
+function tuneUI() {
+  const box = $("#party-stage .track"); if (!box) return;
+  const on = box.dataset.who === tune.who && !tune.el.paused;
+  box.classList.toggle("on", on);
+  box.querySelector(".play").setAttribute("aria-pressed", on);
+}
+function tuneLoop() {
+  const box = $("#party-stage .track"), mine = box && box.dataset.who === tune.who;
+  let lvl = 0;
+  if (tune.an) {
+    tune.an.getByteFrequencyData(tune.bins);
+    const bars = mine ? box.querySelectorAll(".eq i") : [];
+    for (let i = 0; i < 5; i++) {
+      const v = tune.bins[2 + i * 5] / 255; if (i < 2) lvl += v / 2;
+      if (bars[i]) bars[i].style.setProperty("--h", v.toFixed(3));
+    }
+  }
+  window.tezBeat = tune.el.paused ? 0 : lvl;
+  if (mine) box.querySelector(".fill").style.setProperty("--p", (tune.el.currentTime / (tune.el.duration || 30)).toFixed(4));
+  tune.raf = tune.el.paused ? 0 : requestAnimationFrame(tuneLoop);
+}
+function playTune(who) {
+  if (tune.who === who && !tune.el.paused) { tune.el.pause(); return; }
+  if (tune.who !== who) { tune.el.src = `assets/songs/${encodeURIComponent(who)}.mp3`; tune.who = who; }
+  try {
+    actx ||= new AudioContext();
+    if (!tune.an) {
+      const src = actx.createMediaElementSource(tune.el);
+      tune.an = actx.createAnalyser(); tune.an.fftSize = 64; tune.an.smoothingTimeConstant = .7;
+      tune.bins = new Uint8Array(tune.an.frequencyBinCount);
+      src.connect(tune.an).connect(actx.destination);
+    }
+    actx.resume();
+  } catch {}
+  tune.el.play().catch(() => {});
+}
+["play", "pause", "ended"].forEach(ev => tune.el.addEventListener(ev, () => {
+  if (ev === "ended") tune.el.currentTime = 0;
+  tuneUI(); if (ev === "play" && !tune.raf) tuneLoop();
+}));
+$("#party-stage").addEventListener("click", e => { const b = e.target.closest(".track .play"); if (b) playTune(b.closest(".track").dataset.who); });
+new MutationObserver(() => { if (document.body.dataset.screen !== "crew") tune.el.pause(); })
+  .observe(document.body, { attributes: true, attributeFilter: ["data-screen"] });
+
 stageMember(0, false);
 $("#crew-list").addEventListener("click", e => {
   const b = e.target.closest(".member"); if (!b) return;

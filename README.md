@@ -52,11 +52,13 @@ There are a few flags hidden in it.
 index.html
 css/style.css        colours and fonts are tokens at the top of :root
 js/app.js            crew, lanes, trophies and contact data at the top
+js/props.js          the big 3D piece behind each sub screen (three.js from jsDelivr)
 assets/
   tez-logo-hd-v2-cut.webp   hero logo
   slash-bg.webp             texture inside the black slash
   ink/                      lane icons
   crew/                     player photos (see below)
+  songs/                    favourite-song clips, <handle>.mp3
 ```
 
 ### Editing
@@ -67,6 +69,11 @@ Everything you would change lives in the data block at the top of `js/app.js`:
 **Player photos:** add `assets/crew/<handle>.jpg` using the exact handle
 (`sahsouha.jpg`, `G4M30Ver.jpg`, …). Portrait or square works. Until a photo exists,
 the player shows a large initial.
+
+**Favourite song and socials:** give a member `song: { title, artist }` and drop a
+~30 s clip at `assets/songs/<handle>.mp3`. Add `links: [{ kind, label, href }]` for
+socials; `kind` is the label on the chip (Site, GitHub, LinkedIn, Facebook, …).
+Members without either just don't show them.
 
 ### Running it locally
 

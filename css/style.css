@@ -70,6 +70,8 @@ body[data-peek="shell"] #bg-stripes::before{
 #bg-halftone{overflow:hidden;contain:strict;}
 #bg-halftone::before{background-image:radial-gradient(circle,rgb(var(--shade) / .34) 1.6px,transparent 1.7px);background-size:14px 14px;animation:halftone 30s linear infinite;}
 @keyframes halftone{to{transform:translate3d(-140px,140px,0);}}
+/* one big 3D piece per sub screen (js/props.js), under the slash veil so it stays background */
+#props{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
 #bg-vignette{background:radial-gradient(ellipse at 70% 45%,transparent 30%,rgb(var(--shade) / .78) 100%);}
 
 /* the torn black slash on the left carries the menu */
@@ -143,7 +145,7 @@ body:not([data-screen="home"]) #slash-art{opacity:0;}
 .menu-item .ransom{font-size:clamp(40px,min(5.4vw,8.4vh),88px);transition:translate .26s var(--ease-punch);}
 .menu-item .ch{text-shadow:3px 3px 0 var(--black);}
 .menu-item.sel .ransom{translate:22px 0;}
-.menu-item:focus-visible{outline-offset:6px;}
+.menu-item:focus-visible,.member:focus-visible,.lane-btn:focus-visible{outline:none;}
 #menu-sel{
   position:absolute;left:0;top:0;z-index:0;pointer-events:none;width:var(--w,0px);height:var(--h,0px);
   transform:translate3d(var(--x,0px),var(--y,0px),0);transition:transform .34s var(--ease-punch);
@@ -284,6 +286,39 @@ body[data-peek] #sticker{rotate:-3deg;}
 .stage-lanes img{width:76px;height:76px;object-fit:contain;}
 .lead-tag.extra{background:var(--pale);}
 .lead-tag{align-self:flex-start;background:var(--green);color:var(--black);font:700 13px/1 var(--f-mono);padding:6px 9px;rotate:-3deg;}
+/* members with a song or socials: tighter lanes so it all fits the panel */
+.party-stage.rich .stage-info{gap:11px;}
+.party-stage.rich .stage-lanes{gap:4px;margin-top:0;}
+.party-stage.rich .stage-lanes li{grid-template-columns:50px minmax(0,1fr);font-size:18px;}
+.party-stage.rich .stage-lanes img{width:50px;height:50px;}
+/* favourite song: a tilted strip, play key on the left, levels and progress on the right */
+.track{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:14px;row-gap:8px;
+  padding:10px 16px 12px 10px;margin:4px 0 0 -6px;rotate:-1.5deg;isolation:isolate;}
+.track::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--pale);transform:skewX(-10deg);box-shadow:5px 5px 0 var(--green);}
+.track .play{grid-row:1 / 3;width:52px;height:52px;border:0;cursor:pointer;background:var(--black);transform:skewX(-10deg);display:grid;place-items:center;transition:background-color .15s,scale .2s var(--ease-punch);}
+.track .play:hover{scale:1.08;}
+.track .play:active{scale:.94;}
+.track .ico{width:0;height:0;border-left:16px solid var(--green);border-block:10px solid transparent;translate:2px 0;}
+.track.on .ico{width:16px;height:18px;border:0;translate:0;background:linear-gradient(90deg,var(--green) 0 35%,transparent 35% 65%,var(--green) 65%);}
+.track.on .play{background:var(--deep);}
+.track-meta{display:flex;flex-direction:column;line-height:1.05;color:var(--on-pale);}
+.track-k{font:700 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on-pale-green);margin-bottom:3px;}
+.track-meta b{font:400 clamp(17px,1.5vw,21px)/1.05 var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.track-meta small{font-size:15px;font-weight:700;color:var(--on-pale-soft);}
+.eq{display:flex;align-items:flex-end;gap:3px;height:28px;}
+.eq i{display:block;width:6px;height:calc(4px + var(--h,0) * 24px);background:var(--on-pale);transform:skewX(-10deg);transition:height .08s linear;}
+.track:not(.on) .eq i{--h:.08;}
+.track-bar{grid-column:2 / 4;height:6px;background:rgb(6 20 10 / .18);transform:skewX(-10deg);overflow:hidden;}
+.track-bar .fill{display:block;height:100%;width:100%;background:var(--on-pale-green);transform-origin:left;transform:scaleX(var(--p,0));}
+/* socials: tilted chips, kind in mono, handle in display */
+.links{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:4px;}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:4px 12px 4px 4px;background:var(--black);color:var(--pale);text-decoration:none;
+  font-weight:700;font-size:16px;transform:skewX(-10deg);box-shadow:3px 3px 0 var(--deep);transition:translate .15s var(--ease-punch),box-shadow .15s,background-color .15s,color .15s;}
+.links a:hover,.links a:focus-visible{translate:-2px -3px;box-shadow:5px 6px 0 var(--green);background:var(--green);color:var(--black);outline:none;}
+.links .k{background:var(--green);color:var(--black);font:700 11px/1 var(--f-mono);letter-spacing:.04em;padding:5px 6px;text-transform:uppercase;}
+.links a:hover .k,.links a:focus-visible .k{background:var(--black);color:var(--green);}
+.party-stage.swap .stage-info > :nth-child(5){animation-delay:.16s;}
+.party-stage.swap .stage-info > :nth-child(6){animation-delay:.2s;}
 .party-stage.swap .portrait{animation:cutL .45s var(--ease-out) both;}
 .party-stage.swap .stage-info > *{animation:cutR .45s var(--ease-out) both;}
 .party-stage.swap .stage-info > :nth-child(2){animation-delay:.04s;}
