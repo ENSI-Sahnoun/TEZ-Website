@@ -316,6 +316,8 @@ body[data-peek] #sticker{rotate:-3deg;}
   font-weight:700;font-size:16px;transform:skewX(-10deg);box-shadow:3px 3px 0 var(--deep);transition:translate .15s var(--ease-punch),box-shadow .15s,background-color .15s,color .15s;}
 .links a:hover,.links a:focus-visible{translate:-2px -3px;box-shadow:5px 6px 0 var(--green);background:var(--green);color:var(--black);outline:none;}
 .links .k{background:var(--green);color:var(--black);font:700 11px/1 var(--f-mono);letter-spacing:.04em;padding:5px 6px;text-transform:uppercase;}
+.links .k.ico{width:26px;height:26px;padding:4px;display:grid;place-items:center;}
+.links .k svg{width:100%;height:100%;display:block;transform:skewX(10deg);}
 .links a:hover .k,.links a:focus-visible .k{background:var(--black);color:var(--green);}
 .party-stage.swap .stage-info > :nth-child(5){animation-delay:.16s;}
 .party-stage.swap .stage-info > :nth-child(6){animation-delay:.2s;}

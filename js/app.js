@@ -50,6 +50,17 @@ const CHANNELS = [
   { kind: "LinkedIn", value: "in/sahnounyoussef", href: "https://www.linkedin.com/in/sahnounyoussef/" },
 ];
 
+/* platform icons for crew socials; an unknown kind falls back to its name */
+const ICONS = {
+  site: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18" stroke="currentColor" stroke-width="2"/>',
+  github: '<path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/>',
+  linkedin: '<rect x="2.5" y="8.5" width="4.2" height="13" fill="currentColor"/><circle cx="4.6" cy="4.4" r="2.4" fill="currentColor"/><path fill="currentColor" d="M9.6 8.5h4v1.8c.6-1.1 2-2.2 4.1-2.2 4.3 0 5 2.8 5 6.4v7h-4.2v-6.2c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3v6.3H9.6z"/>',
+  facebook: '<path fill="currentColor" d="M13.6 23v-9.6h3.2l.5-3.8h-3.7V7.3c0-1.1.3-1.8 1.9-1.8h2V2.1c-.3 0-1.5-.1-2.9-.1-2.9 0-4.9 1.8-4.9 5v2.6H6.5v3.8h3.2V23z"/>',
+  x: '<path fill="currentColor" d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.6-5.9 6.6H1.4l7.7-8.8L1 2.5h6.8l4.7 6.1zm-1.2 17.1h1.8L7.5 4.3H5.6z"/>',
+  discord: '<path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.9 19.9 0 0 0 6 3l1.3-2.1-2-1 .5-.4a14.2 14.2 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.8zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/>',
+};
+const icon = kind => ICONS[kind.toLowerCase()] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[kind.toLowerCase()]}</svg>` : esc(kind);
+
 /* =====================================================================
    HELPERS
    ===================================================================== */
@@ -161,7 +172,7 @@ function stageMember(i, animate = true) {
         <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <span class="track-bar" aria-hidden="true"><span class="fill"></span></span>
       </div>` : ""}
-      ${m.links?.length ? `<ul class="links">${m.links.map(l => `<li><a href="${esc(l.href)}" target="_blank" rel="noopener"><span class="k">${esc(l.kind)}</span>${esc(l.label)}</a></li>`).join("")}</ul>` : ""}
+      ${m.links?.length ? `<ul class="links">${m.links.map(l => `<li><a href="${esc(l.href)}" target="_blank" rel="noopener" aria-label="${esc(l.kind)}: ${esc(l.label)}" title="${esc(l.kind)}"><span class="k${ICONS[l.kind.toLowerCase()] ? " ico" : ""}">${icon(l.kind)}</span>${esc(l.label)}</a></li>`).join("")}</ul>` : ""}
     </div>`;
   st.classList.toggle("rich", !!(m.song || m.links?.length));
   ransomize(st.querySelector(".handle .ransom"), m.handle);
